@@ -1,0 +1,33 @@
+﻿@page
+@model Lesson4Part2Task3.Pages.Dishes.IndexModel
+@{
+}
+
+<h2>Dishes</h2>
+
+<form method="get">
+    <select name="CategoryId" onchange="this.form.submit()">
+        <option value="">All Categories</option>
+        @foreach (var c in Model.Categories)
+        {
+            <option value="@c.Id" selected="@(c.Id == Model.CategoryId)">
+                @c.Name
+            </option>
+        }
+    </select>
+</form>
+
+<ul>
+    @foreach (var d in Model.Dishes)
+    {
+        <li>
+            <strong>@d.Title</strong> - @d.Price $ (@d.Restaurant.Name)
+            <ul>
+                @foreach (var dc in d.DishCategories)
+                {
+                    <li>@dc.Category.Name</li>
+                }
+            </ul>
+        </li>
+    }
+</ul>

@@ -1,0 +1,38 @@
+﻿@page
+@model Lesson4Part2Task3.Pages.Restaraunt.IndexModel
+@{
+}
+
+<h2>Restaurants</h2>
+
+<form method="get">
+    <input type="text" name="SearchString" value="@Model.SearchString" placeholder="Search by name" />
+    <button type="submit">Search</button>
+</form>
+
+<a asp-page="./Index" asp-route-SortOrder="price">↑ Price</a> |
+<a asp-page="./Index" asp-route-SortOrder="price_desc">↓ Price</a>
+
+@foreach (var r in Model.Restaurants)
+{
+    <h3>@r.Name (@r.Address)</h3>
+    <ul>
+        @foreach (var d in r.Dishes)
+        {
+            <li>
+                @d.Title - @d.Price $
+                <ul>
+                    @foreach (var dc in d.DishCategories)
+                    {
+                        <li>@dc.Category.Name</li>
+                    }
+                </ul>
+            </li>
+        }
+    </ul>
+}
+
+<div>
+    <a asp-page="./Index" asp-route-PageNumber="@(Model.PageNumber - 1)">Previous</a> |
+    <a asp-page="./Index" asp-route-PageNumber="@(Model.PageNumber + 1)">Next</a>
+</div>
